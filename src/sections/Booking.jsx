@@ -1,74 +1,110 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Users, Home } from 'lucide-react';
+import { Calendar, Users, Home, CheckCircle } from 'lucide-react';
 
 const Booking = () => {
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto bg-navy rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
-          <div className="lg:w-1/3 bg-gold p-12 text-white flex flex-col justify-center">
-            <h2 className="text-4xl font-bold mb-6 leading-tight">Ready to Book Your Stay?</h2>
-            <p className="text-white/80 mb-8 text-lg">
-              Check availability and experience the best hospitality Ijebu Ode has to offer.
-            </p>
-            <div className="flex items-center gap-4 text-2xl font-bold">
-              <span>+234 704 350 5550</span>
-            </div>
+    <section id="booking" className="relative py-24 overflow-hidden">
+      {/* Background with Luxury Visual */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-fixed bg-center"
+        style={{ 
+          backgroundImage: `url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1600')` 
+        }}
+      >
+        <div className="absolute inset-0 bg-navy-dark/80 backdrop-blur-[2px]"></div>
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <motion.span 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-gold font-medium uppercase tracking-[0.3em] text-sm"
+            >
+              Reservations
+            </motion.span>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl md:text-5xl font-bold text-white mt-4"
+            >
+              Book Your <span className="text-gold">Stay</span>
+            </motion.h2>
           </div>
 
-          <div className="lg:w-2/3 p-12 bg-white">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-              <div className="space-y-2">
-                <label className="text-navy font-bold flex items-center gap-2">
-                  <Calendar size={18} /> Check-In
-                </label>
-                <input 
-                  type="date" 
-                  className="w-full p-4 border border-gray-200 rounded-xl focus:outline-none focus:border-gold"
-                />
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="bg-white rounded-2xl shadow-2xl overflow-hidden p-1 md:p-2"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+              {/* Check In/Out */}
+              <div className="p-6 border-b md:border-b-0 md:border-r border-gray-100 group cursor-pointer hover:bg-gray-50 transition-colors">
+                <div className="flex items-center gap-3 mb-2 text-gold">
+                  <Calendar size={18} />
+                  <span className="text-xs uppercase tracking-widest font-bold">Check In - Out</span>
+                </div>
+                <p className="text-navy font-bold">24 Oct - 27 Oct</p>
+                <p className="text-xs text-gray-400 mt-1">Select Dates</p>
               </div>
-              <div className="space-y-2">
-                <label className="text-navy font-bold flex items-center gap-2">
-                  <Calendar size={18} /> Check-Out
-                </label>
-                <input 
-                  type="date" 
-                  className="w-full p-4 border border-gray-200 rounded-xl focus:outline-none focus:border-gold"
-                />
+
+              {/* Guests */}
+              <div className="p-6 border-b md:border-b-0 md:border-r border-gray-100 group cursor-pointer hover:bg-gray-50 transition-colors">
+                <div className="flex items-center gap-3 mb-2 text-gold">
+                  <Users size={18} />
+                  <span className="text-xs uppercase tracking-widest font-bold">Guests</span>
+                </div>
+                <p className="text-navy font-bold">2 Adults, 1 Child</p>
+                <p className="text-xs text-gray-400 mt-1">Manage Guests</p>
               </div>
-              <div className="space-y-2">
-                <label className="text-navy font-bold flex items-center gap-2">
-                  <Home size={18} /> Room Type
-                </label>
-                <select className="w-full p-4 border border-gray-200 rounded-xl focus:outline-none focus:border-gold appearance-none bg-white">
-                  <option>Standard Room</option>
-                  <option>Executive Suite</option>
-                  <option>Presidential Suite</option>
-                </select>
+
+              {/* Room Type */}
+              <div className="p-6 border-b md:border-b-0 md:border-r border-gray-100 group cursor-pointer hover:bg-gray-50 transition-colors">
+                <div className="flex items-center gap-3 mb-2 text-gold">
+                  <Home size={18} />
+                  <span className="text-xs uppercase tracking-widest font-bold">Room Type</span>
+                </div>
+                <p className="text-navy font-bold">Presidential Suite</p>
+                <p className="text-xs text-gray-400 mt-1">Browse Rooms</p>
               </div>
-              <div className="space-y-2">
-                <label className="text-navy font-bold flex items-center gap-2">
-                  <Users size={18} /> Guests
-                </label>
-                <select className="w-full p-4 border border-gray-200 rounded-xl focus:outline-none focus:border-gold appearance-none bg-white">
-                  <option>1 Guest</option>
-                  <option>2 Guests</option>
-                  <option>3+ Guests</option>
-                </select>
+
+              {/* Submit */}
+              <div className="p-4 flex items-center justify-center">
+                <button className="w-full h-full bg-gold hover:bg-gold-dark text-white font-bold py-6 px-8 rounded-xl transition-all shadow-lg hover:shadow-gold/20 flex flex-col items-center justify-center gap-1 group">
+                  <span className="text-lg uppercase tracking-wider">Check Availability</span>
+                  <span className="text-[10px] opacity-70 group-hover:opacity-100 transition-opacity">Best Price Guaranteed</span>
+                </button>
               </div>
             </div>
+          </motion.div>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full bg-navy text-white py-5 rounded-2xl text-xl font-bold shadow-xl hover:bg-navy-dark transition-all"
-            >
-              Check Availability
-            </motion.button>
-            <p className="text-center text-gray-400 mt-6 text-sm">
-              * This is a prototype preview. No charges will be made.
-            </p>
+          {/* Trust Badges */}
+          <div className="mt-12 flex flex-wrap justify-center gap-8 md:gap-16">
+            {[
+              "Free Cancellation",
+              "Instant Confirmation",
+              "No Booking Fees",
+              "Secure Payment"
+            ].map((text, i) => (
+              <motion.div 
+                key={text}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 + (i * 0.1) }}
+                className="flex items-center gap-2 text-white/60 text-sm"
+              >
+                <CheckCircle size={16} className="text-gold" />
+                {text}
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

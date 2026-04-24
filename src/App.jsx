@@ -4,8 +4,11 @@ import { motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Highlights from './sections/Highlights';
 import Rooms from './sections/Rooms';
 import Facilities from './sections/Facilities';
+import Events from './sections/Events';
+import Gallery from './sections/Gallery';
 import Booking from './sections/Booking';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
@@ -17,8 +20,11 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Highlights />
         <Rooms />
         <Facilities />
+        <Events />
+        <Gallery />
         <Booking />
         <Contact />
       </main>

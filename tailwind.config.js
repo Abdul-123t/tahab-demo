@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         navy: {
-          light: '#003366',
-          DEFAULT: '#001F3F',
-          dark: '#00152B',
+          light: '#0D1654',
+          DEFAULT: '#050A30',
+          dark: '#020418',
         },
         gold: {
           light: '#D4AF37',
